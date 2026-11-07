@@ -26,7 +26,7 @@ def notification_required(source: str, publication: dict | None, receipt: str | 
 
 def read_remote_file(path: str) -> str | None:
     result = subprocess.run(
-        ['gh', 'api', f'repos/Murmansk-Seer/api-data/contents/{path}?ref=main'],
+        ['gh', 'api', f'repos/Murmansk-SeerWorkshop/api-data/contents/{path}?ref=main'],
         text=True, capture_output=True, check=False,
     )
     if result.returncode:
