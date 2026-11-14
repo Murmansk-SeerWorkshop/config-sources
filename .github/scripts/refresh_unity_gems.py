@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: MIT
-"""Refresh Unity gem config from the official Seer ConfigPackage."""
+"""Refresh a complete Unity snapshot from the verified official ConfigPackage."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+import asyncio
 import io
 import hashlib
 import json
@@ -12,13 +13,16 @@ import re
 import struct
 import time
 from pathlib import Path
-from urllib.error import URLError
 from urllib.parse import urljoin
-from urllib.request import Request, urlopen
 
-from solaris.parse.parsers.gems import GemsParser
-from solaris.parse import import_parser_classes
-from seerapi_models.somua import SOMUA_RESOURCES
+import anyio
+import httpx
+
+from solaris.parse.snapshot import (
+    parse_unity_snapshot,
+    publish_unity_snapshot,
+    required_unity_sources,
+)
 
 PACKAGE_NAME = "ConfigPackage"
 CONFIG_BUNDLE_NAME = "pgame_configs_bytes"
@@ -82,31 +86,43 @@ class ManifestReader:
         return self._read(length).decode("utf-8", "surrogateescape")
 
 
-def _request(url: str) -> Request:
-    return Request(
-        url,
-        headers={
-            "User-Agent": "IronsBot-config-sources/1.0",
-            "Accept": "*/*",
-        },
-    )
+def _download_bytes(url: str, *, expected: BundleInfo | None = None) -> bytes:
+    if type(HTTP_RETRY_ATTEMPTS) is not int or not 1 <= HTTP_RETRY_ATTEMPTS <= 3:
+        raise ValueError("HTTP_RETRY_ATTEMPTS must be between 1 and 3")
 
+    async def download():
+        limit = HTTP_TIMEOUT_SECONDS if expected is not None else 60
+        timeout = httpx.Timeout(180 if expected is not None else 30, connect=15)
+        async with httpx.AsyncClient(timeout=timeout, follow_redirects=True) as client:
+            for attempt in range(1, HTTP_RETRY_ATTEMPTS + 1):
+                try:
+                    with anyio.fail_after(limit):
+                        response = await client.get(url)
+                        response.raise_for_status()
+                        data = response.content
+                        if expected is not None and (
+                            len(data) != expected.file_size
+                            or hashlib.md5(data).hexdigest() != expected.file_hash
+                        ):
+                            raise OSError(
+                                "Official ConfigPackage bundle digest/size mismatch"
+                            )
+                        return data
+                except httpx.HTTPStatusError as error:
+                    if (
+                        error.response.status_code not in (408, 429)
+                        and error.response.status_code < 500
+                    ):
+                        raise
+                    if attempt == HTTP_RETRY_ATTEMPTS:
+                        raise
+                except (httpx.TransportError, TimeoutError, OSError):
+                    if attempt == HTTP_RETRY_ATTEMPTS:
+                        raise
+                await asyncio.sleep(HTTP_RETRY_BACKOFF_SECONDS * attempt)
+        raise RuntimeError("HTTP request failed without an exception")
 
-def _download_bytes(url: str) -> bytes:
-    last_error: Exception | None = None
-    for attempt in range(1, HTTP_RETRY_ATTEMPTS + 1):
-        try:
-            with urlopen(_request(url), timeout=HTTP_TIMEOUT_SECONDS) as response:
-                return response.read()
-        except (URLError, TimeoutError, OSError) as exc:
-            last_error = exc
-            if attempt >= HTTP_RETRY_ATTEMPTS:
-                break
-            time.sleep(HTTP_RETRY_BACKOFF_SECONDS * attempt)
-
-    if last_error is not None:
-        raise last_error
-    raise RuntimeError("HTTP request failed without an exception")
+    return asyncio.run(download())
 
 
 def _find_config_bundle(manifest_data: bytes) -> BundleInfo:
@@ -153,9 +169,10 @@ def _find_config_bundle(manifest_data: bytes) -> BundleInfo:
     raise ValueError(f"ConfigPackage bundle not found: {CONFIG_BUNDLE_NAME}")
 
 
-def _extract_text_asset(bundle_data: bytes, wanted: str) -> bytes:
+def _extract_text_assets(bundle_data: bytes, wanted: set[str]) -> dict[str, bytes]:
     import UnityPy
 
+    result = {}
     env = UnityPy.load(io.BytesIO(bundle_data))
     for obj in env.objects:
         if obj.type.name != "TextAsset":
@@ -163,16 +180,21 @@ def _extract_text_asset(bundle_data: bytes, wanted: str) -> bytes:
         data = obj.read()
         name = str(data.m_Name)
         normalized_name = name if name.endswith(".bytes") else f"{name}.bytes"
-        if normalized_name != wanted:
+        if normalized_name not in wanted:
             continue
         script = data.m_Script
-        return (
+        if normalized_name in result:
+            raise ValueError(f"Duplicate official TextAsset: {normalized_name}")
+        result[normalized_name] = (
             script
             if isinstance(script, bytes)
             else script.encode("utf-8", "surrogateescape")
         )
 
-    raise ValueError(f"ConfigPackage text asset missing: {wanted}")
+    missing = wanted - result.keys()
+    if missing:
+        raise ValueError(f"ConfigPackage text assets missing: {sorted(missing)}")
+    return result
 
 
 def main() -> None:
@@ -194,35 +216,61 @@ def main() -> None:
     manifest_data = _download_bytes(manifest_url)
     bundle = _find_config_bundle(manifest_data)
     bundle_url = urljoin(base_url, bundle.file_hash)
-    bundle_data = _download_bytes(bundle_url)
-    if len(bundle_data) != bundle.file_size or hashlib.md5(bundle_data).hexdigest() != bundle.file_hash:
+    bundle_data = _download_bytes(bundle_url, expected=bundle)
+    if (
+        len(bundle_data) != bundle.file_size
+        or hashlib.md5(bundle_data).hexdigest() != bundle.file_hash
+    ):
         raise ValueError("Official ConfigPackage bundle digest/size mismatch")
     outputs = parse_official_tables(bundle_data)
-    UNITY_DIR.mkdir(parents=True, exist_ok=True)
-    # Validate all tables before writing; failed builds never reach commit/push.
-    for filename, parsed in outputs.items():
-        (UNITY_DIR / filename).write_text(
-            json.dumps(parsed, ensure_ascii=False, indent=2), encoding="utf-8"
+    extras = _download_derived_files(version)
+    actual_version = (
+        _download_bytes(f"{version_url}?t={int(time.time())}").decode().strip()
+    )
+    if actual_version != version:
+        raise ValueError(
+            f"Unity snapshot source changed: actual={actual_version!r}, expected={version!r}"
         )
-    VERSION_FILE.write_text(version, encoding="utf-8")
-    (UNITY_DIR / ".parser-revision").write_text(revision + "\n", encoding="utf-8")
-    (UNITY_DIR / ".somua-version").write_text(version + "\n", encoding="utf-8")
+    publish_unity_snapshot(
+        outputs,
+        UNITY_DIR,
+        version=version,
+        parser_revision=revision,
+        extra_files=extras,
+    )
     print(
-        f"Refreshed {OUTPUT_FILE.relative_to(ROOT)} from official ConfigPackage "
+        f"Refreshed complete Unity snapshot from official ConfigPackage "
         f"{version}; tables={len(outputs)}"
     )
 
 
 def parse_official_tables(bundle_data: bytes) -> dict:
-    parsers = {cls.parsed_config_filename(): cls for cls in import_parser_classes()}
-    if len(SOMUA_RESOURCES) != 27:
-        raise ValueError("Incomplete Somua parser installation")
-    result = {"gems.json": GemsParser().parse(_extract_text_asset(bundle_data, GEMS_BYTES_NAME))}
-    for filename in SOMUA_RESOURCES:
-        parser = parsers[filename]()
-        result[filename] = parser.parse(_extract_text_asset(bundle_data, parser.source_config_filename()))
-    return result
+    assets = _extract_text_assets(bundle_data, required_unity_sources())
+    return parse_unity_snapshot(assets)
+
+
+def _download_derived_files(version: str) -> dict[str, bytes]:
+    base = "https://raw.githubusercontent.com/Murmansk-SeerWorkshop/seer-unity-assets/main/newseer/"
+    contracts = _download_bytes(base + "derived/partner_contracts.json")
+    document = json.loads(contracts)
+    actual = document.get("source", {}).get("config_package_version")
+    if document.get("schema_version") != 1 or actual != version:
+        raise ValueError(
+            f"partner_contracts.json source gate: actual={actual!r}, expected={version!r}, schema={document.get('schema_version')!r}"
+        )
+    cloth = _download_bytes(base + "assets/art/ui/assets/item/cloth/prev/config.json")
+    json.loads(cloth)
+    return {"partner_contracts.json": contracts, "clothPos.json": cloth}
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    if sys.argv[1:] == ["--version-only"]:
+        url = urljoin(
+            CONFIG_PACKAGE_BASE_URL.rstrip("/") + "/",
+            f"PackageManifest_{PACKAGE_NAME}.version",
+        )
+        print(_download_bytes(f"{url}?t={int(time.time())}").decode().strip())
+    else:
+        main()
