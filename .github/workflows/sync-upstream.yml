@@ -9,7 +9,7 @@ name: Sync Upstream
         type: boolean
         default: false
       force:
-        description: Force complete official Unity snapshot after safe sync
+        description: Force a complete official Unity snapshot
         type: boolean
         default: false
 permissions:
@@ -35,7 +35,7 @@ jobs:
       contents: write
     env:
       CONFIG_PACKAGE_BASE_URL: https://newseer.61.com/Assets/StandaloneWindows64/ConfigPackage/
-      SEERAPI_TOOLING_REVISION: c491094066e4f42a1e281586f20e8d0305187d53
+      SEERAPI_TOOLING_REVISION: 87d4e4a82198409d742f5ec36f4ccb8330d51769
     steps:
     - name: Checkout fork
       uses: actions/checkout@v4
@@ -64,8 +64,6 @@ jobs:
       run: |
         set -e
         [[ "$SEERAPI_TOOLING_REVISION" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Set SEERAPI_TOOLING_REVISION to the full Somua-enabled commit SHA"; exit 1; }
-        git remote add upstream https://github.com/SeerAPI/config-sources.git || git remote set-url upstream https://github.com/SeerAPI/config-sources.git
-        git fetch upstream main
 
         official_version="$(python .github/scripts/refresh_unity_gems.py --version-only)"
         if ! [[ "$official_version" =~ ^[0-9]{14}$ ]]; then
@@ -76,26 +74,19 @@ jobs:
         parser_version="$(cat unity/.parser-revision 2>/dev/null || true)"
         somua_version="$(cat unity/.somua-version 2>/dev/null || true)"
 
-        if git merge-base --is-ancestor upstream/main HEAD; then
-          upstream_changed=false
-        else
-          upstream_changed=true
-        fi
-
         echo "official_version=${official_version}" >> "$GITHUB_OUTPUT"
         echo "local_version=${local_version}" >> "$GITHUB_OUTPUT"
-        echo "upstream_changed=${upstream_changed}" >> "$GITHUB_OUTPUT"
 
-        if [ "${FORCE}" != "true" ] && [[ "$local_version" =~ ^[0-9]{14}$ ]] && [ "${official_version}" -le "${local_version}" ] && [ "${upstream_changed}" = "false" ] && [ "$parser_version" = "$SEERAPI_TOOLING_REVISION" ] && [ "$somua_version" = "$local_version" ]; then
+        if [ "${FORCE}" != "true" ] && [[ "$local_version" =~ ^[0-9]{14}$ ]] && [ "${official_version}" -le "${local_version}" ] && [ "$parser_version" = "$SEERAPI_TOOLING_REVISION" ] && [ "$somua_version" = "$local_version" ]; then
           echo "skip=true" >> "$GITHUB_OUTPUT"
-          echo "Official ConfigPackage and upstream config-sources are unchanged. Skipping sync."
+          echo "Official ConfigPackage and parser are unchanged. Skipping refresh."
         else
           echo "skip=false" >> "$GITHUB_OUTPUT"
-          echo "Sync required: force=${FORCE}, official=${official_version}, local=${local_version}, upstream_changed=${upstream_changed}"
+          echo "Refresh required: force=${FORCE}, official=${official_version}, local=${local_version}"
         fi
     - name: Skip unchanged sync
       if: steps.check.outputs.skip == 'true'
-      run: echo "No official or upstream updates; workflow succeeded without rebuilding."
+      run: echo "No official or parser updates; workflow succeeded without rebuilding."
     - name: Verify complete Unity export regression tests
       if: steps.check.outputs.skip != 'true'
       run: python -m unittest discover -s tests -v
@@ -163,8 +154,7 @@ jobs:
         token: ${{ secrets.PAT }}
         repository: Murmansk-SeerWorkshop/api-data
         event-type: config-source-update
-    needs: sync
-    if: ${{ !inputs.dry_run && (needs.sync.outputs.status == 'current' || needs.sync.outputs.status == 'merged') }}
+    if: ${{ !inputs.dry_run }}
   report:
     if: ${{ always() }}
     needs: [sync, refresh]

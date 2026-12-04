@@ -61,9 +61,18 @@ class DownstreamPublicationTests(unittest.TestCase):
 
     def test_workflow_dispatch_is_not_gated_by_gems_refresh(self):
         workflow = (ROOT / '.github/workflows/sync-upstream.yml').read_text()
-        step = workflow.split('- name: Dispatch api-data build', 1)[1].split('needs: sync', 1)[0]
+        step = workflow.split('- name: Dispatch api-data build', 1)[1].split('  report:', 1)[0]
         self.assertIn("if: steps.downstream.outputs.required == 'true'", step)
         self.assertNotIn('steps.check.outputs.skip', step)
+        self.assertNotIn('needs: sync', step)
+
+    def test_refresh_does_not_depend_on_code_sync(self):
+        workflow = (ROOT / '.github/workflows/sync-upstream.yml').read_text()
+        refresh = workflow.split('  refresh:', 1)[1].split('  report:', 1)[0]
+        self.assertNotIn('needs.sync', refresh)
+        self.assertNotIn('needs: sync', refresh)
+        self.assertNotIn('git fetch upstream', refresh)
+        self.assertIn('needs: [sync, refresh]', workflow)
         reconcile = workflow.split('- name: Reconcile downstream publication', 1)[1].split('- name:', 1)[0]
         self.assertNotIn('if:', reconcile)
         self.assertIn('!inputs.dry_run', workflow)
