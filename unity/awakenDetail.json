@@ -1107,6 +1107,47 @@
         "advances": {
           "adv_effect": {
             "des": "",
+            "id": 2176
+          },
+          "ex_move": {
+            "extra_moves": 38678
+          },
+          "race": {
+            "new_race": [
+              183,
+              160,
+              115,
+              80,
+              115,
+              137
+            ],
+            "old_race": [
+              169,
+              146,
+              113,
+              70,
+              113,
+              134
+            ]
+          },
+          "sp_move": {
+            "sp_moves": [
+              38676,
+              29539,
+              38677
+            ]
+          },
+          "adv_type": 0,
+          "monster_id": 3994
+        },
+        "id": 28,
+        "new_eff_id": 2579,
+        "old_eff_id": 1590
+      },
+      {
+        "advances": {
+          "adv_effect": {
+            "des": "",
             "id": 638
           },
           "ex_move": {

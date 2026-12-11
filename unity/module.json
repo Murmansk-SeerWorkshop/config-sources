@@ -5630,6 +5630,13 @@
       "res_config": []
     },
     {
+      "curr_app_do": 0,
+      "id": 925,
+      "is_full_screen": 0,
+      "module_name": "mhwtLegendSkin",
+      "res_config": []
+    },
+    {
       "curr_app_do": 1,
       "id": 1021,
       "is_full_screen": 1,
@@ -7125,6 +7132,34 @@
       "id": 1345,
       "is_full_screen": 1,
       "module_name": "elfTrialGame",
+      "res_config": []
+    },
+    {
+      "curr_app_do": 1,
+      "id": 1346,
+      "is_full_screen": 1,
+      "module_name": "petDictionaryActivity",
+      "res_config": []
+    },
+    {
+      "curr_app_do": 1,
+      "id": 1347,
+      "is_full_screen": 1,
+      "module_name": "yearvip2026‌PartingGift",
+      "res_config": []
+    },
+    {
+      "curr_app_do": 1,
+      "id": 1348,
+      "is_full_screen": 1,
+      "module_name": "stiaMegaPanel",
+      "res_config": []
+    },
+    {
+      "curr_app_do": 1,
+      "id": 1349,
+      "is_full_screen": 1,
+      "module_name": "soulGuideToSeaEntryPanel",
       "res_config": []
     }
   ]

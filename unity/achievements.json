@@ -8652,6 +8652,20 @@
                     "id": 19,
                     "proicon": 1525,
                     "spe_name_bonus": 609
+                  },
+                  {
+                    "abtext": "",
+                    "ach_name": "无心空骸",
+                    "desc": "通关S-髓影·多尔西斯【地狱难度】关卡获得",
+                    "threshold": "20",
+                    "title": "无心空骸",
+                    "title_color": "0xFFFFFF",
+                    "ability_title": 0,
+                    "achievement_point": 10,
+                    "hide": 0,
+                    "id": 20,
+                    "proicon": 1538,
+                    "spe_name_bonus": 614
                   }
                 ],
                 "id": 172,
