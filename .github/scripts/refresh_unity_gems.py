@@ -21,7 +21,6 @@ import httpx
 from solaris.parse.snapshot import (
     parse_unity_snapshot,
     publish_unity_snapshot,
-    required_unity_sources,
 )
 
 PACKAGE_NAME = "ConfigPackage"
@@ -125,7 +124,9 @@ def _download_bytes(url: str, *, expected: BundleInfo | None = None) -> bytes:
     return asyncio.run(download())
 
 
-def _find_config_bundle(manifest_data: bytes) -> BundleInfo:
+def _find_config_bundle(
+    manifest_data: bytes, expected_version: str | None = None
+) -> BundleInfo:
     reader = ManifestReader(manifest_data)
     reader.read_u32()
     reader.read_text()
@@ -133,8 +134,12 @@ def _find_config_bundle(manifest_data: bytes) -> BundleInfo:
     reader.read_bool()
     reader.read_bool()
     reader.read_i32()
-    reader.read_text()
-    reader.read_text()
+    package_name = reader.read_text()
+    package_version = reader.read_text()
+    if package_name != PACKAGE_NAME or not re.fullmatch(r"\d{14}", package_version):
+        raise ValueError("Invalid official ConfigPackage manifest identity")
+    if expected_version is not None and package_version != expected_version:
+        raise ValueError("Official ConfigPackage manifest version mismatch")
 
     asset_count = reader.read_i32()
     for _ in range(asset_count):
@@ -159,20 +164,22 @@ def _find_config_bundle(manifest_data: bytes) -> BundleInfo:
             reader.read_i32()
         bundles.append(BundleInfo(name=name, file_hash=file_hash, file_size=file_size))
 
-    for bundle in bundles:
-        if bundle.name == CONFIG_BUNDLE_NAME:
-            return bundle
+    matches = [bundle for bundle in bundles if bundle.name == CONFIG_BUNDLE_NAME]
+    if len(matches) != 1 or not re.fullmatch(
+        r"[a-f0-9]{32}", matches[0].file_hash, re.I
+    ):
+        raise ValueError(
+            f"Invalid or ambiguous ConfigPackage bundle: {CONFIG_BUNDLE_NAME}"
+        )
+    match = matches[0]
+    return BundleInfo(match.name, match.file_hash.lower(), match.file_size)
 
-    if len(bundles) == 1:
-        return bundles[0]
 
-    raise ValueError(f"ConfigPackage bundle not found: {CONFIG_BUNDLE_NAME}")
-
-
-def _extract_text_assets(bundle_data: bytes, wanted: set[str]) -> dict[str, bytes]:
+def _extract_text_assets(bundle_data: bytes) -> dict[str, bytes]:
     import UnityPy
 
     result = {}
+    seen = set()
     env = UnityPy.load(io.BytesIO(bundle_data))
     for obj in env.objects:
         if obj.type.name != "TextAsset":
@@ -180,20 +187,21 @@ def _extract_text_assets(bundle_data: bytes, wanted: set[str]) -> dict[str, byte
         data = obj.read()
         name = str(data.m_Name)
         normalized_name = name if name.endswith(".bytes") else f"{name}.bytes"
-        if normalized_name not in wanted:
-            continue
+        stem = normalized_name.removesuffix(".bytes")
+        if not re.fullmatch(r"[A-Za-z0-9_]+", stem) or re.fullmatch(
+            r"(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])", stem, re.I
+        ):
+            raise ValueError(f"Unsafe official TextAsset name: {normalized_name}")
         script = data.m_Script
-        if normalized_name in result:
+        if normalized_name.lower() in seen:
             raise ValueError(f"Duplicate official TextAsset: {normalized_name}")
+        seen.add(normalized_name.lower())
         result[normalized_name] = (
             script
             if isinstance(script, bytes)
             else script.encode("utf-8", "surrogateescape")
         )
 
-    missing = wanted - result.keys()
-    if missing:
-        raise ValueError(f"ConfigPackage text assets missing: {sorted(missing)}")
     return result
 
 
@@ -214,7 +222,7 @@ def main() -> None:
         raise ValueError("A full SEERAPI_TOOLING_REVISION commit SHA is required")
     manifest_url = urljoin(base_url, f"PackageManifest_{PACKAGE_NAME}_{version}.bytes")
     manifest_data = _download_bytes(manifest_url)
-    bundle = _find_config_bundle(manifest_data)
+    bundle = _find_config_bundle(manifest_data, expected_version=version)
     bundle_url = urljoin(base_url, bundle.file_hash)
     bundle_data = _download_bytes(bundle_url, expected=bundle)
     if (
@@ -245,8 +253,10 @@ def main() -> None:
 
 
 def parse_official_tables(bundle_data: bytes) -> dict:
-    assets = _extract_text_assets(bundle_data, required_unity_sources())
-    return parse_unity_snapshot(assets)
+    assets = _extract_text_assets(bundle_data)
+    return parse_unity_snapshot(
+        assets, bundle_data=bundle_data, complete_inventory=True
+    )
 
 
 def _download_derived_files(version: str) -> dict[str, bytes]:
