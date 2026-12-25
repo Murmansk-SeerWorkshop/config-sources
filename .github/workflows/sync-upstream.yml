@@ -35,7 +35,7 @@ jobs:
       contents: write
     env:
       CONFIG_PACKAGE_BASE_URL: https://newseer.61.com/Assets/StandaloneWindows64/ConfigPackage/
-      SEERAPI_TOOLING_REVISION: c927fd923186e5661757edce7d498edfb98684d3
+      SEERAPI_TOOLING_REVISION: f60ff659ec82216ae3c4a5338908a4c04eb97c3a
     steps:
     - name: Checkout fork
       uses: actions/checkout@v4
