@@ -19165,6 +19165,20 @@
                     "id": 18,
                     "proicon": 1539,
                     "spe_name_bonus": 615
+                  },
+                  {
+                    "abtext": "攻击+40，特攻+40，防御+25，特防+25，体力+40",
+                    "ach_name": "究极精灵",
+                    "desc": "成为2027年费VIP",
+                    "threshold": "19",
+                    "title": "究极精灵",
+                    "title_color": "0xFFFFFF",
+                    "ability_title": 1,
+                    "achievement_point": 10,
+                    "hide": 0,
+                    "id": 19,
+                    "proicon": 1541,
+                    "spe_name_bonus": 617
                   }
                 ],
                 "id": 176,

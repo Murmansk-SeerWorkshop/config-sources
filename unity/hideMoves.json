@@ -13652,6 +13652,24 @@
         "pet_id": 4980
       },
       {
+        "move_id": 38697,
+        "move_name1": "拉卡伊",
+        "move_name2": "神话",
+        "pet_id": 4982
+      },
+      {
+        "move_id": 38700,
+        "move_name1": "溢光",
+        "move_name2": "辉虹",
+        "pet_id": 4981
+      },
+      {
+        "move_id": 38703,
+        "move_name1": "拉卡伊",
+        "move_name2": "默读",
+        "pet_id": 4983
+      },
+      {
         "move_id": 31143,
         "move_name1": "神灵",
         "move_name2": "救世光",

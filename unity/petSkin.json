@@ -14114,8 +14114,8 @@
         "type": 0
       },
       {
-        "go": "app/FinalActivityPanel",
-        "go_type": "module",
+        "go": "",
+        "go_type": "",
         "name": "永恒之日·梅赫维特",
         "skin_kind": [
           {
@@ -14127,7 +14127,7 @@
           }
         ],
         "id": 786,
-        "jump_target": 114028,
+        "jump_target": 0,
         "mon_id": 4853,
         "type": 3
       },
@@ -16076,8 +16076,8 @@
         "type": 0
       },
       {
-        "go": "app/FinalActivityPanel",
-        "go_type": "module",
+        "go": "",
+        "go_type": "",
         "name": "谐声先知·康迪亚克",
         "skin_kind": [
           {
@@ -16089,13 +16089,13 @@
           }
         ],
         "id": 895,
-        "jump_target": 2,
+        "jump_target": 0,
         "mon_id": 4870,
         "type": 3
       },
       {
-        "go": "app/FinalActivityPanel",
-        "go_type": "module",
+        "go": "",
+        "go_type": "",
         "name": "究梦旅人·天循",
         "skin_kind": [
           {
@@ -16107,13 +16107,13 @@
           }
         ],
         "id": 896,
-        "jump_target": 114193,
+        "jump_target": 0,
         "mon_id": 3847,
         "type": 3
       },
       {
-        "go": "app/FinalActivityPanel",
-        "go_type": "module",
+        "go": "",
+        "go_type": "",
         "name": "玄曜·格劳瑞",
         "skin_kind": [
           {
@@ -16125,13 +16125,13 @@
           }
         ],
         "id": 897,
-        "jump_target": 114017,
+        "jump_target": 0,
         "mon_id": 3994,
         "type": 2
       },
       {
-        "go": "app/FinalActivityPanel",
-        "go_type": "module",
+        "go": "",
+        "go_type": "",
         "name": "纯白朝阳·梅赫维特",
         "skin_kind": [
           {
@@ -16143,13 +16143,13 @@
           }
         ],
         "id": 898,
-        "jump_target": 114194,
+        "jump_target": 0,
         "mon_id": 4853,
         "type": 3
       },
       {
-        "go": "app/FinalActivityPanel",
-        "go_type": "module",
+        "go": "",
+        "go_type": "",
         "name": "圣光灵皇",
         "skin_kind": [
           {
@@ -16161,7 +16161,7 @@
           }
         ],
         "id": 899,
-        "jump_target": 2,
+        "jump_target": 0,
         "mon_id": 3311,
         "type": 0
       },
@@ -16182,6 +16182,42 @@
         "jump_target": 114196,
         "mon_id": 4599,
         "type": 8
+      },
+      {
+        "go": "app/FinalActivityPanel",
+        "go_type": "module",
+        "name": "梦海引渡人·神流",
+        "skin_kind": [
+          {
+            "id": 1,
+            "life_time": 0,
+            "skin_type": 23,
+            "type": 2,
+            "year": 0
+          }
+        ],
+        "id": 901,
+        "jump_target": 114198,
+        "mon_id": 4982,
+        "type": 20
+      },
+      {
+        "go": "app/FinalActivityPanel",
+        "go_type": "module",
+        "name": "熔沙琉光·提西弗涅",
+        "skin_kind": [
+          {
+            "id": 1,
+            "life_time": 0,
+            "skin_type": 0,
+            "type": 2,
+            "year": 0
+          }
+        ],
+        "id": 902,
+        "jump_target": 2,
+        "mon_id": 4270,
+        "type": 3
       }
     ]
   }

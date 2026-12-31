@@ -7252,6 +7252,34 @@
       "is_full_screen": 1,
       "module_name": "christmasSkinSellPanel2026",
       "res_config": []
+    },
+    {
+      "curr_app_do": 1,
+      "id": 1362,
+      "is_full_screen": 1,
+      "module_name": "newyearsign2027",
+      "res_config": []
+    },
+    {
+      "curr_app_do": 1,
+      "id": 1363,
+      "is_full_screen": 1,
+      "module_name": "getslskincenter",
+      "res_config": []
+    },
+    {
+      "curr_app_do": 1,
+      "id": 1364,
+      "is_full_screen": 1,
+      "module_name": "divineEraPurification",
+      "res_config": []
+    },
+    {
+      "curr_app_do": 1,
+      "id": 1365,
+      "is_full_screen": 1,
+      "module_name": "yearvip2027FirstDay",
+      "res_config": []
     }
   ]
 }
