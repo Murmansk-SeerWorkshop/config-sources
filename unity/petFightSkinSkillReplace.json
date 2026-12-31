@@ -54,6 +54,15 @@
           "replace_id": 38423
         },
         "skinid": 837
+      },
+      {
+        "petid": 0,
+        "skill": {
+          "action": "hidemove",
+          "id": 38697,
+          "replace_id": 38697
+        },
+        "skinid": 901
       }
     ]
   }

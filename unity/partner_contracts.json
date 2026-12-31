@@ -596,7 +596,7 @@
       "assets/game/configs/bytes/partner.bytes",
       "assets/game/configs/bytes/partnerEffectUpgrade.bytes"
     ],
-    "config_package_version": "20261225161810",
+    "config_package_version": "20261231123228",
     "package": "ConfigPackage"
   },
   "upgrades": [

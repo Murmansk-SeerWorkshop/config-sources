@@ -553000,6 +553000,334 @@
         {
           "accuracy": 95,
           "atk_num": 0,
+          "atk_type": 3,
+          "category": 4,
+          "crit_rate": 0,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 29552,
+          "max_pp": 5,
+          "mon_id": 0,
+          "must_hit": 1,
+          "name": "神木生蕃",
+          "power": 0,
+          "priority": 1,
+          "side_effect": [
+            48,
+            2239,
+            2642,
+            2675,
+            2643
+          ],
+          "side_effect_arg": [
+            5,
+            1,
+            3,
+            4,
+            100,
+            27,
+            1,
+            3,
+            1
+          ],
+          "soercemove": 0,
+          "type": 8,
+          "info": "抵抗异常状态的能力提升了；免疫下次对手的非火系攻击；对手使用攻击技能或属性技能则使对手陷入异常状态；自身每有神代元素·草则恢复体力且使用技能不受PP值限制",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 3,
+          "category": 4,
+          "crit_rate": 0,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 29553,
+          "max_pp": 5,
+          "mon_id": 0,
+          "must_hit": 1,
+          "name": "神式天启",
+          "power": 0,
+          "priority": 0,
+          "side_effect": [
+            1344,
+            2644,
+            2645,
+            2646,
+            843
+          ],
+          "side_effect_arg": [
+            1,
+            4,
+            3,
+            2,
+            2,
+            100,
+            100,
+            50,
+            2,
+            2
+          ],
+          "soercemove": 0,
+          "type": 8,
+          "info": "全属性都提升了；开始吸取对手的体力了，对手免疫百分比伤害时开始闪避对手的攻击；解除自身所处的异常状态，解除成功则恢复己方不在场精灵的体力；为己方开启尚未拥有的仪式；出手变得更快了",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 3,
+          "category": 4,
+          "crit_rate": 0,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 29554,
+          "max_pp": 5,
+          "mon_id": 0,
+          "must_hit": 1,
+          "name": "多元怀光",
+          "power": 0,
+          "priority": 0,
+          "side_effect": [
+            191,
+            1392,
+            1269,
+            152
+          ],
+          "side_effect_arg": [
+            4,
+            3,
+            3,
+            3,
+            100,
+            8
+          ],
+          "soercemove": 0,
+          "type": 8,
+          "info": "开始免疫并反弹异常状态了；解除自身能力下降状态并消除对手回合类效果；受到攻击则吸取对手最大体力；对手使用属性技能则令对手睡眠",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 3,
+          "category": 4,
+          "crit_rate": 0,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 29555,
+          "max_pp": 5,
+          "mon_id": 0,
+          "must_hit": 1,
+          "name": "梦幻星能",
+          "power": 0,
+          "priority": 0,
+          "side_effect": [
+            962,
+            615,
+            58,
+            843
+          ],
+          "side_effect_arg": [
+            1,
+            4,
+            300,
+            3,
+            2,
+            2,
+            2
+          ],
+          "soercemove": 0,
+          "type": 8,
+          "info": "全属性都提升了；开始恢复体力了；进攻更加凌厉了；出手变得更快了",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 3,
+          "category": 4,
+          "crit_rate": 0,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 29556,
+          "max_pp": 5,
+          "mon_id": 0,
+          "must_hit": 1,
+          "name": "无边黑沿",
+          "power": 0,
+          "priority": 0,
+          "side_effect": [
+            191,
+            2176,
+            1089
+          ],
+          "side_effect_arg": [
+            4,
+            80,
+            6,
+            3,
+            1
+          ],
+          "soercemove": 0,
+          "type": 8,
+          "info": "开始免疫并反弹异常状态了；令对手害怕了；受到攻击则使对手随机进入异常状态",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 3,
+          "category": 4,
+          "crit_rate": 0,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 29557,
+          "max_pp": 5,
+          "mon_id": 0,
+          "must_hit": 1,
+          "name": "忧郁之触",
+          "power": 0,
+          "priority": 0,
+          "side_effect": [
+            1326,
+            1067,
+            843
+          ],
+          "side_effect_arg": [
+            1,
+            4,
+            3,
+            2,
+            3,
+            2,
+            2
+          ],
+          "soercemove": 0,
+          "type": 8,
+          "info": "全属性都提升了；开始恢复体力了；出手变得更快了",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 3,
+          "category": 4,
+          "crit_rate": 0,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 29558,
+          "max_pp": 40,
+          "mon_id": 0,
+          "must_hit": 0,
+          "name": "希望之光",
+          "power": 0,
+          "priority": 0,
+          "side_effect": [
+            4,
+            4
+          ],
+          "side_effect_arg": [
+            2,
+            100,
+            2,
+            5,
+            100,
+            2
+          ],
+          "soercemove": 0,
+          "type": 8,
+          "info": "特攻和命中都提升了很多",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 3,
+          "category": 4,
+          "crit_rate": 0,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 29559,
+          "max_pp": 20,
+          "mon_id": 0,
+          "must_hit": 0,
+          "name": "祈祷之歌",
+          "power": 0,
+          "priority": 0,
+          "side_effect": [
+            144
+          ],
+          "side_effect_arg": [
+            3
+          ],
+          "soercemove": 0,
+          "type": 8,
+          "info": "献出了所有的能量",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 3,
+          "category": 4,
+          "crit_rate": 0,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 29560,
+          "max_pp": 10,
+          "mon_id": 0,
+          "must_hit": 0,
+          "name": "春眠之荆",
+          "power": 0,
+          "priority": 0,
+          "side_effect": [
+            1230,
+            532
+          ],
+          "side_effect_arg": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "soercemove": 0,
+          "type": 8,
+          "info": "若体力低于对手则下次出手更快了；开始慢慢恢复体力并造成等量固定伤害了",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 3,
+          "category": 4,
+          "crit_rate": 0,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 29561,
+          "max_pp": 10,
+          "mon_id": 0,
+          "must_hit": 1,
+          "name": "花蕾之冠",
+          "power": 0,
+          "priority": 0,
+          "side_effect": [
+            889,
+            192
+          ],
+          "side_effect_arg": [
+            1,
+            30
+          ],
+          "soercemove": 0,
+          "type": 8,
+          "info": "消除对手回合类效果，消除成功则令对手中毒了；附加一定量当前体力值的伤害",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
           "atk_type": 0,
           "category": 1,
           "crit_rate": 1,
@@ -798975,7 +799303,8 @@
             100,
             15,
             100,
-            6
+            6,
+            1
           ],
           "soercemove": 0,
           "type": 45,
@@ -803401,6 +803730,540 @@
         {
           "accuracy": 100,
           "atk_num": 0,
+          "atk_type": 0,
+          "category": 1,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38695,
+          "max_pp": 20,
+          "mon_id": 0,
+          "must_hit": 0,
+          "name": "神海归潮",
+          "power": 130,
+          "priority": 3,
+          "side_effect": [
+            1138,
+            1398,
+            2640,
+            2641
+          ],
+          "side_effect_arg": [
+            100,
+            5,
+            100,
+            15,
+            100,
+            15,
+            100,
+            5,
+            15,
+            1
+          ],
+          "soercemove": 0,
+          "type": 133,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 97,
+          "atk_num": 0,
+          "atk_type": 0,
+          "category": 2,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38696,
+          "max_pp": 5,
+          "mon_id": 0,
+          "must_hit": 1,
+          "name": "神烬讨邪",
+          "power": 225,
+          "priority": 1,
+          "side_effect": [
+            881,
+            1350,
+            2647,
+            2674,
+            2648
+          ],
+          "side_effect_arg": [
+            1,
+            100,
+            2,
+            22,
+            100,
+            22,
+            2,
+            50,
+            1
+          ],
+          "soercemove": 0,
+          "type": 77,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 0,
+          "category": 2,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38697,
+          "max_pp": 5,
+          "mon_id": 0,
+          "must_hit": 1,
+          "name": "拉卡伊神话",
+          "power": 160,
+          "priority": 0,
+          "side_effect": [
+            2649,
+            2650,
+            1767,
+            2651,
+            2652
+          ],
+          "side_effect_arg": [
+            1,
+            30
+          ],
+          "soercemove": 0,
+          "type": 134,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 97,
+          "atk_num": 0,
+          "atk_type": 0,
+          "category": 2,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38698,
+          "max_pp": 5,
+          "mon_id": 0,
+          "must_hit": 0,
+          "name": "星空离闪",
+          "power": 85,
+          "priority": 3,
+          "side_effect": [
+            797,
+            854
+          ],
+          "side_effect_arg": [
+            2,
+            120
+          ],
+          "soercemove": 0,
+          "type": 17,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 97,
+          "atk_num": 0,
+          "atk_type": 0,
+          "category": 2,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38699,
+          "max_pp": 5,
+          "mon_id": 0,
+          "must_hit": 1,
+          "name": "九方纠葛",
+          "power": 150,
+          "priority": 0,
+          "side_effect": [
+            426,
+            1700,
+            190
+          ],
+          "side_effect_arg": [
+            2,
+            100,
+            1,
+            3
+          ],
+          "soercemove": 0,
+          "type": 17,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 0,
+          "category": 2,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38700,
+          "max_pp": 5,
+          "mon_id": 0,
+          "must_hit": 1,
+          "name": "溢光辉虹",
+          "power": 160,
+          "priority": 0,
+          "side_effect": [
+            548,
+            1625,
+            1451,
+            1697
+          ],
+          "side_effect_arg": [
+            300,
+            300,
+            100,
+            1,
+            300,
+            3,
+            30
+          ],
+          "soercemove": 0,
+          "type": 17,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 97,
+          "atk_num": 0,
+          "atk_type": 0,
+          "category": 2,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38701,
+          "max_pp": 20,
+          "mon_id": 0,
+          "must_hit": 0,
+          "name": "油墨染指",
+          "power": 85,
+          "priority": 3,
+          "side_effect": [
+            889,
+            1189
+          ],
+          "side_effect_arg": [
+            20,
+            240
+          ],
+          "soercemove": 0,
+          "type": 13,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 97,
+          "atk_num": 0,
+          "atk_type": 0,
+          "category": 2,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38702,
+          "max_pp": 5,
+          "mon_id": 0,
+          "must_hit": 0,
+          "name": "迷失之海",
+          "power": 150,
+          "priority": 0,
+          "side_effect": [
+            1751,
+            1048
+          ],
+          "side_effect_arg": [
+            300,
+            200,
+            100,
+            28,
+            100
+          ],
+          "soercemove": 0,
+          "type": 13,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 0,
+          "category": 2,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38703,
+          "max_pp": 5,
+          "mon_id": 0,
+          "must_hit": 1,
+          "name": "拉卡伊默读",
+          "power": 160,
+          "priority": 0,
+          "side_effect": [
+            778,
+            591,
+            1565
+          ],
+          "side_effect_arg": [
+            300,
+            1,
+            3,
+            3,
+            1
+          ],
+          "soercemove": 0,
+          "type": 13,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 0,
+          "category": 1,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38704,
+          "max_pp": 40,
+          "mon_id": 0,
+          "must_hit": 0,
+          "name": "抹消",
+          "power": 40,
+          "priority": 0,
+          "side_effect": [],
+          "side_effect_arg": [
+            0
+          ],
+          "soercemove": 0,
+          "type": 18,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 0,
+          "category": 2,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38705,
+          "max_pp": 20,
+          "mon_id": 0,
+          "must_hit": 0,
+          "name": "闪耀",
+          "power": 60,
+          "priority": 0,
+          "side_effect": [],
+          "side_effect_arg": [],
+          "soercemove": 0,
+          "type": 10,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 0,
+          "category": 1,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38706,
+          "max_pp": 20,
+          "mon_id": 0,
+          "must_hit": 0,
+          "name": "雾海之梦",
+          "power": 100,
+          "priority": 0,
+          "side_effect": [
+            1147,
+            1962
+          ],
+          "side_effect_arg": [],
+          "soercemove": 0,
+          "type": 133,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 0,
+          "category": 2,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38707,
+          "max_pp": 20,
+          "mon_id": 0,
+          "must_hit": 0,
+          "name": "彷徨之焰",
+          "power": 100,
+          "priority": 0,
+          "side_effect": [
+            450,
+            602,
+            607
+          ],
+          "side_effect_arg": [
+            200,
+            300,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            -1,
+            0,
+            2,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "soercemove": 0,
+          "type": 77,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 0,
+          "category": 2,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38708,
+          "max_pp": 10,
+          "mon_id": 0,
+          "must_hit": 1,
+          "name": "百万火光",
+          "power": 120,
+          "priority": 0,
+          "side_effect": [
+            636,
+            593,
+            593
+          ],
+          "side_effect_arg": [
+            1,
+            2,
+            0,
+            2,
+            15,
+            0,
+            3,
+            15
+          ],
+          "soercemove": 0,
+          "type": 77,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 0,
+          "category": 1,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38709,
+          "max_pp": 10,
+          "mon_id": 0,
+          "must_hit": 1,
+          "name": "幻光之河",
+          "power": 120,
+          "priority": 0,
+          "side_effect": [
+            636,
+            593,
+            593
+          ],
+          "side_effect_arg": [
+            0,
+            5,
+            0,
+            0,
+            15,
+            0,
+            1,
+            15
+          ],
+          "soercemove": 0,
+          "type": 133,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 100,
+          "atk_num": 0,
+          "atk_type": 0,
+          "category": 2,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38710,
+          "max_pp": 10,
+          "mon_id": 0,
+          "must_hit": 0,
+          "name": "神性流出",
+          "power": 130,
+          "priority": 0,
+          "side_effect": [
+            606,
+            933
+          ],
+          "side_effect_arg": [
+            1,
+            1
+          ],
+          "soercemove": 0,
+          "type": 134,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 95,
+          "atk_num": 0,
+          "atk_type": 0,
+          "category": 1,
+          "crit_rate": 1,
+          "friend_side_effect": [],
+          "friend_side_effect_arg": [],
+          "id": 38711,
+          "max_pp": 5,
+          "mon_id": 0,
+          "must_hit": 0,
+          "name": "究极召唤",
+          "power": 140,
+          "priority": 0,
+          "side_effect": [
+            1937
+          ],
+          "side_effect_arg": [
+            400
+          ],
+          "soercemove": 0,
+          "type": 134,
+          "info": "",
+          "ordinary": 0
+        },
+        {
+          "accuracy": 100,
+          "atk_num": 0,
           "atk_type": 3,
           "category": 4,
           "crit_rate": 0,
@@ -803438,10 +804301,9 @@
           "power": 85,
           "priority": 3,
           "side_effect": [
-            2641
+            2657
           ],
           "side_effect_arg": [
-            15,
             1
           ],
           "soercemove": 0,
@@ -803465,14 +804327,9 @@
           "power": 85,
           "priority": 3,
           "side_effect": [
-            2642
+            2658
           ],
-          "side_effect_arg": [
-            4,
-            100,
-            27,
-            1
-          ],
+          "side_effect_arg": [],
           "soercemove": 0,
           "type": 221,
           "info": "",
@@ -803494,10 +804351,14 @@
           "power": 85,
           "priority": 3,
           "side_effect": [
-            2643
+            2659
           ],
           "side_effect_arg": [
-            3,
+            1,
+            1,
+            1,
+            1,
+            1,
             1
           ],
           "soercemove": 0,
@@ -803521,14 +804382,10 @@
           "power": 85,
           "priority": 3,
           "side_effect": [
-            2644
+            2660
           ],
           "side_effect_arg": [
-            4,
-            3,
-            2,
-            2,
-            100
+            1
           ],
           "soercemove": 0,
           "type": 13,
@@ -803551,11 +804408,11 @@
           "power": 0,
           "priority": 0,
           "side_effect": [
-            2645
+            2661
           ],
           "side_effect_arg": [
-            100,
-            50
+            1,
+            1
           ],
           "soercemove": 0,
           "type": 221,
@@ -803578,7 +804435,7 @@
           "power": 120,
           "priority": 0,
           "side_effect": [
-            2646
+            2662
           ],
           "side_effect_arg": [],
           "soercemove": 0,
@@ -803602,12 +804459,10 @@
           "power": 120,
           "priority": 0,
           "side_effect": [
-            2647
+            2663
           ],
           "side_effect_arg": [
-            100,
-            2,
-            22
+            1
           ],
           "soercemove": 0,
           "type": 221,
